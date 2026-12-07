@@ -16,7 +16,7 @@ cd "qemu-${QEMU_VERSION}"
   --enable-slirp --enable-download \
   --disable-docs --disable-werror --disable-gtk --disable-sdl --disable-opengl \
   --disable-guest-agent --disable-curses --disable-libusb --disable-usb-redir \
-  --disable-vde --disable-brlapi
+  --disable-vde --disable-brlapi --disable-bzip2 --disable-zstd --disable-lzo --disable-snappy --disable-lzfse --disable-libssh --disable-curl --disable-nettle --disable-gcrypt --disable-gnutls --disable-libnfs --disable-libiscsi --disable-numa --disable-linux-io-uring --disable-seccomp --disable-cap-ng --disable-attr --disable-selinux --disable-fuse --disable-libudev
 make -j"$(nproc)"
 make install DESTDIR=/tmp/inst
 # swtpm для виртуального TPM 2.0 (необязательно: при ошибке QEMU всё равно соберётся)
