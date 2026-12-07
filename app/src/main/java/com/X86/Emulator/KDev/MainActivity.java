@@ -20,11 +20,12 @@ public class MainActivity extends AppCompatActivity {
     static final String[] ARCHES = {"Windows x86_64 (q35)", "Windows ARM64 / Linux ARM64 (virt)"};
     // CI подставляет сюда ваш репозиторий (user/repo); пока там заглушка, поле остаётся пустым
     static final String DEFAULT_REPO = "OWNER/REPO";
+    EditText url, disk, iso, ram;
+    // поля disk/iso объявлены выше: иначе javac ругается на «illegal forward reference»
     final ActivityResultLauncher<String[]> diskPick = registerForActivityResult(
             new ActivityResultContracts.OpenDocument(), uri -> picked(uri, disk));
     final ActivityResultLauncher<String[]> isoPick = registerForActivityResult(
             new ActivityResultContracts.OpenDocument(), uri -> picked(uri, iso));
-    EditText url, disk, iso, ram;
     AutoCompleteTextView arch;
     CompoundButton uefi, tpm, sound;
     MaterialButton btnRun;
@@ -142,7 +143,8 @@ public class MainActivity extends AppCompatActivity {
                 p.waitFor();
                 File[] bins = new File(home, "bin").listFiles();
                 if (bins != null) for (File f : bins) f.setExecutable(true, false);
-                say("QEMU установлен.");
+                if (bins == null || bins.length == 0) say("Ошибка: в архиве нет папки bin (нужен qemu-android-arm64.tar.gz)");
+                else say("QEMU установлен.");
             } catch (Exception e) { say("Ошибка: " + e); }
             finally { ui.post(() -> progress.setVisibility(android.view.View.GONE)); }
         }).start();
@@ -182,7 +184,12 @@ public class MainActivity extends AppCompatActivity {
                         "-device", arm ? "intel-hda" : "ich9-intel-hda",
                         "-device", "hda-output,audiodev=snd0"));
             }
-        } catch (Exception e) { say("Ошибка подготовки: " + e); return; }
+        } catch (Exception e) {
+            say("Ошибка подготовки: " + e);
+            if (tpmProc != null) { tpmProc.destroy(); tpmProc = null; }
+            stopAudio();
+            return;
+        }
 
         if (!arm) {
             c.addAll(Arrays.asList("-machine", "q35", "-cpu", uefi.isChecked() ? "max" : "qemu64",
