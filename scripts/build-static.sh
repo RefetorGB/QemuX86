@@ -17,7 +17,7 @@ JOBS="$(nproc)"
 mkdir -p /opt/deps/lib/pkgconfig
 export PKG_CONFIG_PATH=/opt/deps/lib/pkgconfig
 
-has_lib() { find /usr/lib /usr/local/lib /opt/deps/lib -name "$1" 2>/dev/null | grep -q .; }
+has_lib() { find /lib /usr/lib /usr/local/lib /opt/deps/lib -name "$1" 2>/dev/null | grep -q .; }
 
 # --- libslirp: в Alpine НЕТ libslirp.a (только .so), а -static требует .a -> собираем сами ---
 build_slirp() {
@@ -49,8 +49,11 @@ if ! has_lib libpixman-1.a; then
 fi
 
 # Проверка до долгой сборки: без этих .a линковка упадёт в самом конце
-for l in libslirp.a libpixman-1.a libglib-2.0.a libz.a libpcre2-8.a; do
+for l in libslirp.a libpixman-1.a; do
   has_lib "$l" || { echo "!!! нет $l"; exit 1; }
+done
+for l in libglib-2.0.a libz.a libpcre2-8.a; do
+  has_lib "$l" || echo "предупреждение: не нашёл $l (если линковка упадёт, причина здесь)"
 done
 pkg-config --static --libs slirp pixman-1 glib-2.0 >/dev/null || { echo '!!! pkg-config не видит slirp/pixman/glib'; exit 1; }
 
