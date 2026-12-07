@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.X86.Emulator.KDev'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.X86.Emulator.KDev'
+        minSdk 24
+        // targetSdk 28: Android разрешает запуск бинарников из filesDir (с 29 — нет)
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.11.0'
+}

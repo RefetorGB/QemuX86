@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <com.X86.Emulator.KDev.VncView android:id="@+id/vnc"
+        android:layout_width="match_parent" android:layout_height="match_parent"/>
+
+    <TextView android:id="@+id/status" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_gravity="top|start"
+        android:layout_margin="12dp" android:paddingHorizontal="16dp" android:paddingVertical="8dp"
+        android:background="?attr/colorSecondaryContainer"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        android:textAppearance="?attr/textAppearanceLabelLarge"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/toggle" style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|end" android:layout_margin="12dp"
+        app:icon="@drawable/ic_menu"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bar" style="@style/Widget.Material3.CardView.Elevated"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_margin="12dp"
+        app:cardCornerRadius="28dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingHorizontal="8dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/kbd"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Клавиатура" app:icon="@drawable/ic_keyboard"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/cad"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ctrl+Alt+Del"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/esc"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Esc"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/win"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Win"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

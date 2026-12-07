@@ -1,0 +1,7 @@
+<resources>
+    <!-- Material 3; на Android 12+ цвета подтягиваются из обоев (см. App.java) -->
+    <style name="Theme.App" parent="Theme.Material3.DayNight.NoActionBar"/>
+    <style name="Theme.App.Fullscreen" parent="Theme.App">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
