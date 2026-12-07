@@ -4,7 +4,7 @@
 set -eu
 apk add --no-cache build-base git python3 py3-setuptools ninja meson pkgconf \
   flex bison perl curl tar xz bash linux-headers \
-  glib-dev glib-static pcre2-dev pcre2-static zlib-dev zlib-static \
+  glib-dev glib-static pcre2-dev zlib-dev zlib-static \
   pixman-dev pixman-static libffi-dev util-linux-dev util-linux-static \
   libslirp-dev bzip2
 cd /tmp
